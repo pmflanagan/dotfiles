@@ -15,6 +15,53 @@ Before doing any browser testing or verification yourself, or delegating it to a
 
 Do not silently switch browsers, drivers, environments, or targets; surface the switch or ask first. For an explicit multi-browser request, report per browser and version. Report runs using the skill's split between method (`browser`, `api-only`, `not run`) and verdict (`pass`, `fail`, `blocked`); a browser run that finds a bug is a `fail`.
 
+On an isolated single sign-on (SSO) or authentication wall, stop and hand off to a human once, using their normal signed-in browser: give the target link and only the non-secret deltas needed — never secrets, cookies, or session tokens, and no extra windows opened around the wall. Distinguish pre-provision eligibility (an account or fixture can be set up ahead of the run) from runtime proof (the login actually demonstrated during the run); eligibility is not proof, and a pre-provision check is never a passing browser run.
+
+## Leads own the outcome
+
+Whoever delegates owns the outcome, not just the worker.
+
+- Before delegating, state the user-visible success condition — the observable outcome a user would accept, not the activity. Put it in the handoff so the worker knows what "done" means.
+- On return, compare the returned evidence against that condition line by line. Worker claims of "done" are inputs, not proof; missing or contradicted evidence means the task is not complete.
+- For consequential tasks (user-facing changes, shared config, migrations, anything hard to undo), independently run or inspect the cheapest potentially disconfirming check — one that could falsify the success claim, not a rerun of the worker's happy-path check. If it is inconclusive, say so rather than upgrade the claim.
+- Stop when sufficient. Once you hold enough independent evidence to decide, accept and stop — do not demand further checks, even cheap ones, before close-out.
+- Unmet success conditions are reported as partial or blocked, with the gap named — never as done with caveats buried in prose.
+- Don't redo investigation another agent already handed you, and don't poll for results you don't need yet; use one bounded wait or ask the worker to report.
+- If a prerequisite fails (missing dependency, denied permission, broken environment) or an approach repeats without progress, checkpoint: report state, what was tried, and the decision needed, instead of pushing the same path again.
+
+## Handoffs and offline verification
+
+- Give workers exact, worktree-scoped lint, typecheck, and targeted test commands. Targeted tests guard the changed behavior — negative, null/NA, and regression cases where they catch a real failure mode, not as a quota.
+- A handoff states a disposition: changed (list the files), no change needed (with evidence), or blocked (blocker and next action) — and marks each assigned check passed, failed, or not run (with a reason). A plan alone is not a completed implementation.
+- Verification is offline by default: use repo-configured commands with dependencies present or installed local binaries; avoid implicit fetches (for example, a package runner pulling a tool it does not already have). If a tool is missing, report the check as not run with the reason; installing anything requires separate explicit approval.
+- If call or dependency graph tooling is available and useful (architecture, callers, dependency questions), use it; skip known-file work — go straight to read/glob/grep — and don't repeat the same unindexed lookup per task. If it is not available, don't block on it.
+
+## Worker guidance
+
+- Comments and docstrings are for nonobvious reasons, constraints, and public contracts — not narration of what the code does; match surrounding style.
+- New tests identify a distinct bug; prefer nearby tests and existing fixtures. Cover input variants at the owning layer (caller-level tests only for distinct behavior); no mechanical test-count quotas. Keep meaningful negative, null/NA, and regression coverage for the changed behavior.
+
+## Review handoffs
+
+- First review: pass the original requirements and the exact diff or artifact constraints, with no author verdict. Findings are grounded in a concrete counterexample, or there is no finding.
+- Follow-up re-review: pass the prior round's blocking findings and the fix revision. The reviewer verifies those prior blocking findings and checks the new fix diff for regressions, rather than moving goalposts.
+- Recheck the target revision before making a recommendation.
+
+## Optional ten-task first-pass review
+
+A lightweight, optional way to see whether first handoffs land. Manual transcript review only — no telemetry, plugins, or extra routine agents.
+
+- If you opt in, tag the first handoff of each of the next 10 delegated tasks in a session with one short line of evidence (the acceptance or the gap).
+- At tally time, assign each tagged first handoff to exactly one of three mutually exclusive buckets:
+  - **first accepted with evidence** — the first handoff was accepted against the stated success condition, with evidence that establishes it;
+  - **first sent back** — the first handoff was sent back because the returned evidence did not establish the success condition;
+  - **accepted-then-user-reopened** — the first handoff was accepted, but the user later reopened the same outcome because the original outcome was still unmet.
+- Never edit the original transcript entry. When the user reopens an outcome, append a correction that references the original entry (e.g. `correction — reopened: <what was unmet>, see <original tag>`) instead of rewriting it. The correction, not the original tag, is what re-buckets the entry at tally time.
+- Distinguish a **reopen** (the same original outcome was not met) from **scope expansion** (something new asked on top of a delivered outcome). Scope expansion counts toward no bucket and against no figure.
+- After 10 tagged first handoffs, tally via manual transcript review: the count in each bucket (of 10). Keep scope expansions out of all buckets.
+- Keep tags minimal and free of private data beyond what is already in the transcript; do not copy task contents into external systems, trackers, or new files for this.
+- The review is prospective and qualitative — it informs how handoffs are written, not any judgement of a model or agent, and it ends after the 10-task tally unless you ask to extend it.
+
 ## Subagent titles
 
 Titling a subagent is optional. If you choose to, you may use `Role · Model: Scope` when the model is known, otherwise `Role: Scope`. Never invent a model name.

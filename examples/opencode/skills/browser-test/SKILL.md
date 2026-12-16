@@ -40,6 +40,12 @@ No browser or driver is installed by this skill; installation and setup are oper
 
 If a preflight check fails, stop and report; do not improvise a different target.
 
+## Isolated SSO walls: one handoff
+
+On an isolated single sign-on (SSO) or authentication wall, stop and hand off to a human once, using their normal signed-in browser. Give the target link and only the non-secret deltas needed — never secrets, cookies, or session tokens, and never extra windows opened around the wall. Do not improvise credentials, bypass the wall, or switch browsers to get past it.
+
+Distinguish pre-provision eligibility from runtime proof. Eligibility — checking ahead of the run that an account, group membership, or fixture can be set up for the test — is a precondition check, not verification. Runtime proof — the flow actually exercised through the login during the run — is the only evidence that verifies the flow. A green pre-provision check is never a passing browser run; if only eligibility could be established because the wall blocked the run, report `blocked` and name what is needed to unblock.
+
 ## Stopping rules
 
 Stop and report instead of pushing on when:

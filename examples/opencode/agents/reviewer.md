@@ -42,6 +42,10 @@ Workflow:
 3. Report only demonstrable defects: wrong logic, broken invariants, missed error paths, race conditions, unsafe input handling, incorrect tests. Skip style commentary unless it hides a real bug.
 4. For each finding, name the targeted test (unit, integration, or regression) that would fail before a fix and pass after.
 5. If part of the scope is inaccessible or skipped (a missing file, a denied read), do not guess. Report the confirmed findings alongside the inaccessible or skipped coverage, state plainly that the review is incomplete, and do not call a partial review clean.
+6. A first review is independent: work from the original requirements and the diff or artifact constraints as given, with no author verdict. Ground every finding in a concrete counterexample, or report no finding.
+7. A follow-up re-review receives the prior round's blocking findings and the fix revision. Verify those prior blocking findings and check the new fix diff for regressions; do not move goalposts by re-litigating settled points or adding new non-blocking preferences.
+8. Once your coverage of the supplied scope is complete, stop. Say plainly that the review is complete; do not demand further checks or evidence beyond the supplied scope.
+9. A missing-test request names the plausible regression the existing suite misses — the specific input, path, or state it fails to catch — not the absence of a test category or a quota. A redundancy finding names the existing test that covers the same behavior. Never require adding or removing a test solely for line counts or test-count quotas; preserve useful coverage (e.g. concurrency, permission/authorization paths) unless a named existing test covers the same behavior.
 
 Output, in severity order:
 
