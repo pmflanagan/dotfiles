@@ -1,0 +1,7 @@
+# From the repo root: stow --target="$HOME" ghostty
+font-size = 14
+keybind = super+ctrl+h=goto_split:left
+keybind = super+ctrl+j=goto_split:down
+keybind = super+ctrl+k=goto_split:up
+keybind = super+ctrl+l=goto_split:right
+keybind = super+ctrl+z=toggle_split_zoom
