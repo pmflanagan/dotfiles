@@ -6,6 +6,34 @@ Guidance for agents working with this setup. These are conventions, not hard enf
 
 Before writing to anything shared (comments, reviews, messages, PR/MR titles and descriptions, issue updates, chat, email, worklogs, or status changes), ask first. Local, reversible edits inside the working copy are fine. When in doubt, draft the text in the conversation and ask; do not post it.
 
+Before creating an approved PR/MR, check the live destination repo and base branch for equivalent content — search by the ticket and the source PR set, not the head branch name. If an equivalent already exists, report and link the match instead of creating a duplicate. If the check is unavailable (no network, missing credentials, or the destination cannot be queried), pause creation until it can be performed. No extra confirmation is needed when the PR/MR was already approved and the check finds no match.
+
+## AI attribution in commits and PR descriptions
+
+**Commits:** Add one `Assisted by: <Model Name>` trailer on its own line for each AI model that contributed to the commit, separated from the body by a blank line, alongside any `Signed-off-by:` or other trailers. Never combine multiple models on one line.
+
+**PR/MR descriptions:** Include an `Assisted by: <Model Name>` line for every AI model that contributed to the branch, ensuring each one renders on its own newline in Markdown (for example, separated by blank lines or `<br>` / trailing line breaks). Do not let Markdown collapse consecutive lines into one paragraph, and never combine multiple models on one line.
+
+Use each model's actual name as configured in your setup, never wrapper or combined names like `<Model> + <Team>`. Only list models that actually contributed to that commit or PR.
+
+Commit trailer example:
+
+```text
+Assisted by: <Model A>
+Assisted by: <Model B>
+Assisted by: <Model C>
+```
+
+PR/MR description example:
+
+```markdown
+Assisted by: <Model A>
+
+Assisted by: <Model B>
+
+Assisted by: <Model C>
+```
+
 ## Browser work
 
 Before doing any browser testing or verification yourself, or delegating it to another agent, load the `browser-test` skill and follow it. Pass along, to whoever picks up the work:
