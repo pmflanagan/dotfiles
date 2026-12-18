@@ -57,6 +57,13 @@ Whoever delegates owns the outcome, not just the worker.
 - Don't redo investigation another agent already handed you, and don't poll for results you don't need yet; use one bounded wait or ask the worker to report.
 - If a prerequisite fails (missing dependency, denied permission, broken environment) or an approach repeats without progress, checkpoint: report state, what was tried, and the decision needed, instead of pushing the same path again.
 
+## Escalation and cost discipline
+
+- Escalate only after failure: move to a more capable or costlier agent only after a cheaper one has attempted and failed the same task, with the failure evidence named.
+- Ask before each costly launch: delegating to an agent that incurs material cost requires explicit user approval each time; do not batch or pre-approve.
+- Circuit-breaker: after two consecutive edit failures or three consecutive verification failures by the same agent on the same task, stop and checkpoint — report the state, what was tried, and the decision needed — instead of retrying or escalating. Provider, authentication, and environment failures do not count toward either streak.
+- Match the worker to the task class; do not treat workers as interchangeable tiers. A quick lightweight pass is not a substitute for a scoped implementation worker on a multi-step change.
+
 ## Handoffs and offline verification
 
 - Give workers exact, worktree-scoped lint, typecheck, and targeted test commands. Targeted tests guard the changed behavior — negative, null/NA, and regression cases where they catch a real failure mode, not as a quota.
@@ -68,6 +75,8 @@ Whoever delegates owns the outcome, not just the worker.
 
 - Comments and docstrings are for nonobvious reasons, constraints, and public contracts — not narration of what the code does; match surrounding style.
 - New tests identify a distinct bug; prefer nearby tests and existing fixtures. Cover input variants at the owning layer (caller-level tests only for distinct behavior); no mechanical test-count quotas. Keep meaningful negative, null/NA, and regression coverage for the changed behavior.
+- Never run `git stash`, `git checkout`, `git reset`, or otherwise rewrite branches or history unless the task explicitly assigns that git operation in an isolated worktree.
+- Before adding a new env-var read or file/JSON loader, grep for an existing helper and reuse it; prefer framework constants and standard test utilities over hand-rolled equivalents.
 
 ## Review handoffs
 
@@ -92,4 +101,4 @@ A lightweight, optional way to see whether first handoffs land. Manual transcrip
 
 ## Subagent titles
 
-Titling a subagent is optional. If you choose to, you may use `Role · Model: Scope` when the model is known, otherwise `Role: Scope`. Never invent a model name.
+Titling a subagent is optional. If you choose to, you may use `Role · Model — Scope` when the model is known, otherwise `Role — Scope`. Never invent a model name.

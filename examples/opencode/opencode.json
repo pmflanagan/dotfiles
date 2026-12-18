@@ -1,0 +1,33 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "llamacpp/local-model",
+  "update": "disable",
+  "experimental": { "subagent_depth": 2 },
+  "compaction": { "auto": true, "keep": { "tokens": 20000 } },
+  "providers": {
+    "llamacpp": {
+      "name": "llama.cpp (local)",
+      "env": ["LLAMA_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://127.0.0.1:8080/v1" },
+      "models": {
+        "local-model": {
+          "name": "Local model (placeholder — match the model your llama-server runs)",
+          "limit": { "context": 32768, "output": 8192 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "cost": { "input": 0, "output": 0, "cache": { "read": 0, "write": 0 } }
+        }
+      }
+    }
+  },
+  "permissions": [
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "read", "resource": "*.env*", "effect": "ask" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "shell", "resource": "git push*", "effect": "ask" },
+    { "action": "shell", "resource": "rm -rf*", "effect": "deny" },
+    { "action": "shell", "resource": "gh *", "effect": "ask" },
+    { "action": "shell", "resource": "glab *", "effect": "ask" },
+    { "action": "edit", "resource": "*", "effect": "allow" }
+  ]
+}

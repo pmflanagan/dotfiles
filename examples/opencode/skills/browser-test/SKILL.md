@@ -67,6 +67,8 @@ Three checks complement the retry rules above. Apply them whenever they fit the 
 - **DOM diagnosis**: when a step fails or a page looks wrong, inspect the DOM and accessible state (element text, attributes, visibility, console errors) to name the actual cause before retrying. A screenshot alone is not a diagnosis, and a guess is not evidence.
 - **Reload and verify writes**: after any action that writes data (create, update, delete), reload the page or re-fetch the resource and confirm the change persisted. A success toast or a transient UI state is not proof of a write.
 - **Independent cleanup**: after the run, confirm independently that the browser session and any driver or process you started are actually gone (for example by listing sessions or checking the process), rather than assuming the close call worked. Clean up only sessions and processes you own.
+- **Role-gated flows**: when a flow depends on a role or permission, distinguish three outcomes — **UI omission** (the control is absent or hidden in the UI), **server denial** (the control is present but the server rejects the action), and **untested** (neither was checked). Report which one was observed.
+- **Input realism**: distinguish native pointer/input testing (real clicks and typing through the driver) from synthetic or programmatic events; state which was used and record any fallback method.
 
 ## Reporting
 
