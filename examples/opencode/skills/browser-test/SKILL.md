@@ -60,6 +60,14 @@ Stop and report instead of pushing on when:
 
 On failure, gather evidence (screenshot, URL, status code, console/network summary if available), form a hypothesis, and retry once with a changed approach. Do not retry unchanged. Do not silently switch browser, driver, build, role, harness, or environment; if the original target is unworkable, say so and ask.
 
+## Verification checks
+
+Three checks complement the retry rules above. Apply them whenever they fit the flow under test.
+
+- **DOM diagnosis**: when a step fails or a page looks wrong, inspect the DOM and accessible state (element text, attributes, visibility, console errors) to name the actual cause before retrying. A screenshot alone is not a diagnosis, and a guess is not evidence.
+- **Reload and verify writes**: after any action that writes data (create, update, delete), reload the page or re-fetch the resource and confirm the change persisted. A success toast or a transient UI state is not proof of a write.
+- **Independent cleanup**: after the run, confirm independently that the browser session and any driver or process you started are actually gone (for example by listing sessions or checking the process), rather than assuming the close call worked. Clean up only sessions and processes you own.
+
 ## Reporting
 
 Report two separate fields per run, one line each. For a multi-browser run, report one Method/Verdict pair per browser, with versions where known.

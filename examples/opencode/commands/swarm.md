@@ -3,11 +3,11 @@ description: Fan a task out into 2–4 disjoint discovery scopes and reconcile t
 subagent: false
 ---
 
-Decompose the following task into 2–4 disjoint discovery scopes and investigate them in parallel using read-only agents you have already configured (for example, an agent limited to read, glob, and grep): $ARGUMENTS
+Decompose the following task into 2–4 disjoint discovery scopes and investigate them in parallel using the `scout` agent from this pack (limited to read, glob, and grep) or other read-only agents you have already configured: $ARGUMENTS
 
-If no suitable read-only agent is configured for a scope, do not select a broader agent just to fan out. Report the gap, and continue sequentially with the read-only tools you are allowed to use yourself if that is feasible; otherwise stop and report.
+If neither the scout agent nor another suitable read-only agent is configured for a scope, do not select a broader agent just to fan out. Report the gap, and continue sequentially with the read-only tools you are allowed to use yourself if that is feasible. Otherwise stop and report.
 
-This command is opt-in per invocation, not enforcement. It grants no permissions and restricts none. This pack provides no dedicated scout agent; fan out only to agents your own setup defines that fit the intended read-only restrictions. When you delegate, the child's permissions are its own, inherited independently of yours: your access is not passed down, and the child's limits do not narrow you. Which tools a child may use is decided solely by that child's configured permissions.
+This command is opt-in per invocation, not enforcement. It grants no permissions and restricts none. This pack provides a `scout` agent for read-only discovery, along with any other read-only agents your own setup defines that fit the intended read-only restrictions. When you delegate, the child's permissions are its own, inherited independently of yours: your access is not passed down, and the child's limits do not narrow you. Which tools a child may use is decided solely by that child's configured permissions.
 
 Rules:
 
